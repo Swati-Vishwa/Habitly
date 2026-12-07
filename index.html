@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Document</title>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header: app name, today's date, theme toggle -->
+    <header class="header">
+      <div>
+        <h1 class="logo">Habitly</h1>
+        <p class="date" id="today-date">Sunday, November 29, 2026</p>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light mode">
+        <span id="theme-icon" aria-hidden="true">☀️</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- Daily quote (filled in by script.js) -->
+      <section class="card quote" id="quote-card" aria-label="Quote of the day" aria-live="polite">
+        <blockquote>
+          <p class="quote-text" id="quote-text">“We have not invaded anyone. We have not conquered anyone. We have not
+            grabbed their land, their culture, their history and tried to enforce our way of life on them.”</p>
+          <p class="quote-author" id="quote-author">— Abdul Kalam</p>
+        </blockquote>
+      </section>
+
+      <!-- Summary stats -->
+      <section class="stats" aria-label="Summary">
+        <div class="card stat">
+          <span class="stat-value" id="stat-done">4/4</span>
+          <span class="stat-label">Done today</span>
+        </div>
+        <div class="card stat">
+          <span class="stat-value" id="stat-streak">12 days</span>
+          <span class="stat-label">Best streak</span>
+        </div>
+        <div class="card stat">
+          <span class="stat-value" id="stat-rate">75%</span>
+          <span class="stat-label">Week rate</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="add-title">
+        <h2 id="add-title">Add a habit</h2>
+        <form id="habit-form" novalidate="">
+          <div class="add-row">
+            <label for="habit-input" class="sr-only">Habit name</label>
+            <input id="habit-input" type="text" maxlength="40" autocomplete="off"
+              placeholder="e.g. Stretch for 10 minutes">
+            <button class="btn" type="submit">Add habit</button>
+          </div>
+          <div class="emoji-row" id="emoji-picker" role="group" aria-label="Choose an emoji"><button type="button"
+              class="emoji-btn" data-emoji="💧" aria-label="Use 💧 emoji" aria-pressed="true">💧</button><button
+              type="button" class="emoji-btn" data-emoji="📚" aria-label="Use 📚 emoji"
+              aria-pressed="false">📚</button><button type="button" class="emoji-btn" data-emoji="🏃"
+              aria-label="Use 🏃 emoji" aria-pressed="false">🏃</button><button type="button" class="emoji-btn"
+              data-emoji="🧘" aria-label="Use 🧘 emoji" aria-pressed="false">🧘</button><button type="button"
+              class="emoji-btn" data-emoji="💻" aria-label="Use 💻 emoji" aria-pressed="false">💻</button><button
+              type="button" class="emoji-btn" data-emoji="🥗" aria-label="Use 🥗 emoji"
+              aria-pressed="false">🥗</button><button type="button" class="emoji-btn" data-emoji="😴"
+              aria-label="Use 😴 emoji" aria-pressed="false">😴</button><button type="button" class="emoji-btn"
+              data-emoji="✍️" aria-label="Use ✍️ emoji" aria-pressed="false">✍️</button></div>
+          <p class="form-message" id="form-message" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- Weekly chart (bars are built in script.js) -->
+      <section class="card" aria-labelledby="chart-title">
+        <h2 id="chart-title">This week</h2>
+        <div class="chart" id="chart" role="img"
+          aria-label="Completion for the last 7 days: Mon 75%, Tue 75%, Wed 75%, Thu 50%, Fri 75%, Sat 75%, Sun 100%">
+          <div class="bar-col"><span class="bar-pct">75%</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="height: 75%;"></div>
+            </div><span class="bar-day">Mon</span>
+          </div>
+          <div class="bar-col"><span class="bar-pct">75%</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="height: 75%;"></div>
+            </div><span class="bar-day">Tue</span>
+          </div>
+          <div class="bar-col"><span class="bar-pct">75%</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="height: 75%;"></div>
+            </div><span class="bar-day">Wed</span>
+          </div>
+          <div class="bar-col"><span class="bar-pct">50%</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="height: 50%;"></div>
+            </div><span class="bar-day">Thu</span>
+          </div>
+          <div class="bar-col"><span class="bar-pct">75%</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="height: 75%;"></div>
+            </div><span class="bar-day">Fri</span>
+          </div>
+          <div class="bar-col"><span class="bar-pct">75%</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="height: 75%;"></div>
+            </div><span class="bar-day">Sat</span>
+          </div>
+          <div class="bar-col today"><span class="bar-pct">100%</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="height: 100%;"></div>
+            </div><span class="bar-day">Sun</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Habit list with filters -->
+      <section aria-labelledby="habits-title">
+        <div class="list-head">
+          <h2 id="habits-title">Your habits</h2>
+          <div class="filters" role="group" aria-label="Filter habits">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="done" aria-pressed="false">Done today</button>
+            <button class="filter" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+          </div>
+        </div>
+
+        <ul class="habit-list" id="habit-list">
+          <li class="card habit is-done fade-in">
+            <div class="habit-top">
+              <span class="habit-emoji" aria-hidden="true">💧</span>
+              <div class="habit-info">
+                <h3 class="habit-name">Drink water</h3>
+                <p class="streak"><span aria-hidden="true">🔥</span> <span class="streak-num">12</span> day streak</p>
+              </div>
+              <button type="button" class="delete" data-action="delete" data-id="seed-0"
+                aria-label="Delete Drink water">🗑</button>
+            </div>
+            <button type="button" class="check checked" data-action="toggle" data-id="seed-0" aria-pressed="true"
+              aria-label="Complete Drink water today">
+              <span class="check-box" aria-hidden="true">✓</span>
+              <span>Done today</span>
+            </button>
+          </li>
+          <li class="card habit is-done fade-in">
+            <div class="habit-top">
+              <span class="habit-emoji" aria-hidden="true">📚</span>
+              <div class="habit-info">
+                <h3 class="habit-name">Read 20 pages</h3>
+                <p class="streak"><span aria-hidden="true">🔥</span> <span class="streak-num">7</span> day streak</p>
+              </div>
+              <button type="button" class="delete" data-action="delete" data-id="seed-1"
+                aria-label="Delete Read 20 pages">🗑</button>
+            </div>
+            <button type="button" class="check checked" data-action="toggle" data-id="seed-1" aria-pressed="true"
+              aria-label="Complete Read 20 pages today">
+              <span class="check-box" aria-hidden="true">✓</span>
+              <span>Done today</span>
+            </button>
+          </li>
+          <li class="card habit is-done fade-in">
+            <div class="habit-top">
+              <span class="habit-emoji" aria-hidden="true">🧘</span>
+              <div class="habit-info">
+                <h3 class="habit-name">Meditate</h3>
+                <p class="streak"><span aria-hidden="true">🔥</span> <span class="streak-num">3</span> day streak</p>
+              </div>
+              <button type="button" class="delete" data-action="delete" data-id="seed-3"
+                aria-label="Delete Meditate">🗑</button>
+            </div>
+            <button type="button" class="check checked" data-action="toggle" data-id="seed-3" aria-pressed="true"
+              aria-label="Complete Meditate today">
+              <span class="check-box" aria-hidden="true">✓</span>
+              <span>Done today</span>
+            </button>
+          </li>
+          <li class="card habit is-done fade-in">
+            <div class="habit-top">
+              <span class="habit-emoji" aria-hidden="true">💻</span>
+              <div class="habit-info">
+                <h3 class="habit-name">code</h3>
+                <p class="streak"><span aria-hidden="true">🔥</span> <span class="streak-num">1</span> day streak</p>
+              </div>
+              <button type="button" class="delete" data-action="delete" data-id="mx1o9600v895"
+                aria-label="Delete code">🗑</button>
+            </div>
+            <button type="button" class="check checked" data-action="toggle" data-id="mx1o9600v895" aria-pressed="true"
+              aria-label="Complete code today">
+              <span class="check-box" aria-hidden="true">✓</span>
+              <span>Done today</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="empty" id="empty-state" hidden="">
+          <div class="empty-art" aria-hidden="true">🌱</div>
+          <h3 id="empty-title">Nothing here</h3>
+          <p id="empty-text">Every habit is done for today. Nice work!</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built for you with love.</p>
+    </footer>
+
+  </div>
+
+  <script src="main.js"></script>
+
+</body>
+
+</html>

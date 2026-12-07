@@ -1,0 +1,493 @@
+/* ==========================================================================
+   Design Tokens & Root Variables
+   ========================================================================== */
+/* Light theme (default) */
+:root,
+:root[data-theme="light"] {
+  --color-navy: #0B1F3A;
+  --color-teal: #14B8A6;
+  --color-teal-hover: #0d9488;
+  --color-bg: #F8FAFC;
+  --color-card-bg: #FFFFFF;
+  --color-text-main: #1E293B;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-danger: #EF4444;
+  --color-emoji-active-bg: #E6FFFA;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  --color-navy: #F8FAFC;
+  --color-teal: #2DD4BF;
+  --color-teal-hover: #14B8A6;
+  --color-bg: #071324;
+  --color-card-bg: #0F2544;
+  --color-text-main: #E2E8F0;
+  --color-text-muted: #94A3B8;
+  --color-border: #1E3A5F;
+  --color-danger: #F87171;
+  --color-emoji-active-bg: rgba(45, 212, 191, 0.16);
+}
+
+:root {
+  /* Typography */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Spacing System (Multiples of 8px) */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  /* Card Styling */
+  --card-radius: 12px;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --transition-fast: 0.2s ease;
+}
+
+/* ==========================================================================
+   Base & Reset Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-family);
+  line-height: 1.5;
+  padding: var(--space-24) var(--space-16);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Accessibility utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+/* Cards Base */
+.card {
+  background-color: var(--color-card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: var(--space-24);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Base Buttons */
+.btn {
+  background-color: var(--color-teal);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: var(--space-8) var(--space-16);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn:hover {
+  background-color: var(--color-teal-hover);
+}
+
+.icon-btn,
+.link-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Header Section
+   ========================================================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.date {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+#theme-toggle {
+  font-size: 1.25rem;
+  padding: var(--space-8);
+  border-radius: 50%;
+  background-color: var(--color-card-bg);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-fast);
+}
+
+#theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Main Content Layout
+   ========================================================================== */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Quote Section */
+.quote blockquote {
+  border-left: 4px solid var(--color-teal);
+  padding-left: var(--space-16);
+}
+
+.quote-text {
+  font-style: italic;
+  color: var(--color-navy);
+  font-size: 0.95rem;
+}
+
+.quote-author {
+  margin-top: var(--space-8);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* Summary Stats (Flexbox/Grid Mobile First) */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-16);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-teal);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* Add Habit Form */
+.add-row {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.add-row input {
+  flex: 1;
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.add-row input:focus {
+  border-color: var(--color-teal);
+}
+
+.emoji-row {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+  flex-wrap: wrap;
+}
+
+.emoji-btn {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--space-8);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.emoji-btn[aria-pressed="true"] {
+  border-color: var(--color-teal);
+  background-color: var(--color-emoji-active-bg);
+}
+
+/* Weekly Chart Bar Graph */
+.chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 140px;
+  margin-top: var(--space-16);
+  gap: var(--space-8);
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+}
+
+.bar-pct {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 24px;
+  background-color: var(--color-bg);
+  border-radius: 6px;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  background-color: var(--color-teal);
+  border-radius: 6px;
+  transition: height 0.3s ease;
+}
+
+.bar-day {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-top: var(--space-8);
+}
+
+.bar-col.today .bar-day {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Habit Cards & Filter Section
+   ========================================================================== */
+.list-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-bottom: var(--space-16);
+}
+
+.filters {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.filter {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter[aria-pressed="true"] {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  border-color: var(--color-navy);
+}
+
+/* Habit Grid Layout */
+.habit-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  /* 1 column on phone */
+  gap: var(--space-16);
+}
+
+.habit {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+/* Hover state on cards */
+.habit:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.habit-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.habit-emoji {
+  font-size: 1.75rem;
+  background-color: var(--color-bg);
+  padding: var(--space-8);
+  border-radius: 10px;
+}
+
+.habit-info {
+  flex: 1;
+}
+
+.habit-name {
+  font-size: 1.05rem;
+  color: var(--color-navy);
+  text-transform: capitalize;
+}
+
+.streak {
+  font-size: 0.85rem;
+  color: var(--color-teal);
+  font-weight: 600;
+}
+
+.delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.delete:hover {
+  opacity: 1;
+  color: var(--color-danger);
+}
+
+/* Check / Done Button */
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-teal);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-teal);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+/* Hover state on buttons */
+.check:hover {
+  background-color: rgba(20, 184, 166, 0.1);
+}
+
+.check.checked {
+  background-color: var(--color-teal);
+  color: #FFFFFF;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: var(--space-32);
+  padding: var(--space-16) 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.footer a {
+  color: var(--color-teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-btn {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet View (768px and up) */
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .list-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .habit-list {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    /* Responsive grid */
+  }
+}
+
+/* Laptop View (1280px and up) */
+@media (min-width: 1280px) {
+  .container {
+    padding: var(--space-32) 0;
+  }
+}
